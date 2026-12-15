@@ -1,0 +1,522 @@
+.edition .compareline {
+  gap: 20px;
+}
+.edition .compareline .liveBar {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 4px;
+  max-width: 680px;
+  min-width: 0;
+  padding: 4px 0;
+  color: var(--ink);
+  text-align: left;
+  grid-template-columns: 1fr;
+}
+.liveBar .components,
+.liveBar .stack,
+.liveBar .money {
+  display: flex;
+  align-items: center;
+}
+.liveBar .components {
+  justify-content: space-between;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.liveBar .money {
+  gap: 5px;
+}
+.liveBar .money i {
+  width: 8px;
+  height: 8px;
+}
+.liveBar em {
+  font: 500 12px var(--mono);
+  margin: 0;
+}
+.liveBar b {
+  font: 700 14px var(--mono);
+}
+.liveBar .money-m b {
+  color: var(--red);
+}
+.liveBar .stack {
+  gap: 1px;
+}
+.liveBar .stack i {
+  height: 6px;
+  transition: width 85ms linear;
+}
+.liveBar:hover .stack i {
+  opacity: 0.82;
+}
+.edition .plates.showLedger {
+  position: relative;
+}
+.showLedger > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+.dock .switchLedger[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dock .switchLedger[aria-pressed="true"] span {
+  color: var(--paper);
+}
+.plates .monitor {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  container-type: size;
+}
+.monitor h2 {
+  display: none;
+}
+.monitor .trend {
+  grid-column: 2;
+  grid-row: 1/4;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-left: 1px solid var(--line);
+  padding: 14px 22px;
+  min-height: 0;
+}
+.curveHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.curveHead small {
+  font-size: 12px;
+  color: var(--gray);
+}
+.monitor .plot {
+  height: auto;
+  flex: 1;
+  margin: 12px 0 0 18px;
+}
+.monitor .plot > div:last-of-type i {
+  background: var(--red);
+  border: 1px solid var(--paper);
+  width: 11px;
+  height: 11px;
+}
+.monitor .plot > div:last-of-type i.gap {
+  background: var(--blue);
+}
+.monitor .metrics,
+.monitor .market,
+.monitor .values {
+  padding: 12px 18px;
+}
+.monitor .metrics div + div {
+  padding-left: 11%;
+}
+.monitor .metrics strong {
+  font-size: clamp(20px, 2vw, 30px);
+  margin-top: 2px;
+}
+.monitor .values {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.monitor .bar {
+  height: 24px;
+  line-height: 24px;
+  margin: 7px 0;
+  font-size: 13px;
+}
+.monitor .forecast {
+  margin: 0;
+  font-size: 12px;
+}
+.monitor .market meter {
+  margin: 6px 0;
+}
+.monitor .legend b {
+  display: inline;
+  padding: 0;
+}
+.monitor .market h3,
+.monitor .values h3 {
+  font-size: 15px;
+}
+@container (max-height:292px) {
+  .monitor .metrics,
+  .monitor .market,
+  .monitor .values {
+    padding-block: 8px;
+  }
+  .monitor .market p {
+    font-size: 12px;
+  }
+  .monitor .metrics strong {
+    font-size: 23px;
+  }
+}
+@container (max-height:257px) {
+  .monitor .metrics,
+  .monitor .market,
+  .monitor .values {
+    padding-block: 6px;
+  }
+  .monitor .market p,
+  .monitor .values .legend {
+    display: none;
+  }
+  .monitor .bar {
+    margin-bottom: 0;
+    height: 17px;
+    line-height: 17px;
+  }
+  .monitor .metrics strong {
+    font-size: 20px;
+  }
+  .monitor .metrics {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1100px) {
+  .edition .compareline {
+    padding-inline: 10px;
+    gap: 14px;
+  }
+  .liveBar .money span {
+    display: none;
+  }
+  .liveBar .money {
+    gap: 3px;
+  }
+  .edition .studyShortcut small {
+    display: none;
+  }
+  .monitor .metrics b,
+  .monitor .market h3 span,
+  .monitor .values h3 span {
+    display: none;
+  }
+  .monitor .metrics,
+  .monitor .market,
+  .monitor .values {
+    padding-inline: 10px;
+  }
+  .monitor .metrics strong {
+    font-size: 20px;
+  }
+  .monitor .legend,
+  .monitor .legend b {
+    font-size: 11px;
+  }
+  .monitor .market h3,
+  .monitor .values h3,
+  .monitor .market h3 b,
+  .monitor .values h3 b,
+  .monitor .metrics {
+    font-size: 13px;
+  }
+  .monitor .trend {
+    padding: 10px 12px;
+  }
+  .monitor .trend h3 {
+    font-size: 14px;
+  }
+  .curveHead {
+    gap: 6px;
+  }
+  .curveHead small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 920px) {
+  .edition .compareline .studyShortcut span,
+  .edition .compareline .basis {
+    display: none;
+  }
+  .monitor .legend,
+  .monitor .trend h3,
+  .monitor .market p {
+    display: none;
+  }
+  .monitor .metrics {
+    font-size: 12px;
+  }
+  .monitor .metrics strong {
+    font-size: 18px;
+  }
+  .monitor .metrics div + div {
+    padding-left: 7%;
+  }
+}
+@media (max-width: 700px), (max-height: 555px) and (orientation: landscape) {
+  .edition .compareline {
+    gap: 7px;
+    padding: 0;
+  }
+  .edition .compareline .studyShortcut {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .edition .compareline .studyShortcut svg {
+    display: none;
+  }
+  .edition .compareline .liveBar {
+    padding: 0;
+    gap: 3px;
+  }
+  .liveBar .money i {
+    display: none;
+  }
+  .liveBar .money,
+  .liveBar .stack {
+    gap: 1px;
+  }
+  .liveBar .stack i,
+  .liveBar:hover .stack i {
+    height: 4px;
+  }
+  .liveBar .components,
+  .liveBar em,
+  .liveBar b {
+    font-size: 11px;
+  }
+  .liveBar .sum {
+    display: none;
+  }
+  .edition .hasPeer .swap {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .edition .hasPeer .studyShortcut {
+    display: none;
+  }
+  .edition .hasPeer .liveBar {
+    order: -1;
+  }
+  .plates .monitor {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+  }
+  .monitor .metrics {
+    grid-row: 1;
+    text-align: center;
+    padding: 4px 0;
+    font-size: 11px;
+  }
+  .monitor .metrics div + div {
+    padding-left: 0;
+  }
+  .monitor .metrics strong {
+    font-size: 17px;
+    line-height: 1.12;
+  }
+  .monitor .values {
+    display: none;
+  }
+  .monitor .trend {
+    grid-column: 1;
+    grid-row: 2;
+    border: 0;
+    padding: 3px 10px 8px 6px;
+  }
+  .monitor .curveHead small,
+  .monitor .curveHead span {
+    font-size: 10px;
+  }
+  .monitor .trend .plot {
+    margin: 4px 0 0 22px;
+  }
+  .monitor .market {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-top: 1px solid var(--line);
+  }
+  .monitor .market h3,
+  .monitor .market h3 b,
+  .monitor .market p {
+    font-size: 10px;
+  }
+  .monitor .market h3 span,
+  .monitor .market meter {
+    display: none;
+  }
+  .monitor .market p {
+    display: block;
+  }
+  .monitor .plot small {
+    font-size: 9px;
+  }
+  .monitor .plot i {
+    width: 6px;
+    height: 6px;
+  }
+  .monitor .plot > div:last-of-type i {
+    width: 8px;
+    height: 8px;
+  }
+  .monitor .plot b {
+    font-size: 10px;
+  }
+}
+@container (max-height:175px) and (max-width:700px) {
+  .monitor .market {
+    display: none;
+  }
+  .monitor .metrics {
+    padding: 2px 0;
+  }
+  .monitor .trend {
+    padding-top: 0;
+  }
+  .monitor .metrics strong {
+    font-size: 15px;
+  }
+  .monitor .trend .plot {
+    margin-top: 2px;
+  }
+  .monitor .plot > small:nth-of-type(even) {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .liveBar .components,
+  .liveBar b,
+  .liveBar em {
+    font-size: 10px;
+  }
+  .edition .compareline .studyShortcut,
+  .edition .hasPeer .swap {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liveBar .stack i {
+    transition: none;
+  }
+}
+
+.monitor .plot {
+  min-height: 0;
+}
+.monitor .plot svg {
+  position: absolute;
+  inset: 0;
+}
+
+.edition .liveBar .ledgerDiff {
+  display: none;
+}
+@media (min-width: 921px) and (min-height: 556px) {
+  .edition .liveBar:has(.ledgerDiff) {
+    height: 40px;
+  }
+  .edition .liveBar .ledgerDiff {
+    display: flex;
+    justify-content: space-evenly;
+    color: var(--gray);
+    font-size: 13px;
+  }
+  .edition .liveBar .ledgerDiff ~ span {
+    display: none;
+  }
+  .edition .liveBar .ledgerDiff .change {
+    margin-left: 5px;
+    color: var(--blue);
+    font-size: 13px;
+  }
+  .edition .monitor .legend {
+    display: flex;
+  }
+}
+.edition .compareline .liveBar {
+  height: 40px;
+}
+.edition .liveBar .money {
+  column-gap: 3px;
+}
+@media (max-width: 700px), (max-height: 555px) and (orientation: landscape) {
+  .edition .compareline .liveBar {
+    height: 36px;
+  }
+  .edition .liveBar .sum {
+    display: inline;
+  }
+  .liveBar .money {
+    column-gap: 2px;
+  }
+  .edition .liveBar .money {
+    column-gap: 2px;
+  }
+  .edition .liveBar .money b,
+  .edition .liveBar .sum b {
+    font-size: 11px;
+  }
+  .edition .monitor .plot {
+    margin-left: 26px;
+  }
+  .edition .monitor .market p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 374px), (max-height: 555px) and (orientation: landscape) {
+  .edition .compareline .liveBar {
+    height: 28px;
+  }
+  .edition .liveBar .money b,
+  .edition .liveBar .sum b {
+    font-size: 10px;
+  }
+  .edition .studyShortcut {
+    font-size: 0 !important;
+  }
+  .edition .compareline .studyShortcut svg {
+    display: block;
+  }
+  .edition .compareline.hasPeer .swap {
+    font-size: 9px;
+  }
+  .edition .compareline.hasPeer .sum {
+    display: none;
+  }
+}
+@media (max-width: 700px) and (max-height: 775px) {
+  .edition .compareline .liveBar {
+    height: 30px;
+  }
+}
+@media (max-width: 700px) and (max-height: 610px) {
+  .edition .compareline .liveBar {
+    height: 27px;
+  }
+}
+@media (max-height: 555px) and (orientation: landscape) {
+  .edition .compareline .liveBar {
+    height: 26px;
+  }
+}
+@media (min-width: 921px) and (max-height: 685px) {
+  .edition .compareline .liveBar,
+  .edition .liveBar:has(.ledgerDiff) {
+    height: 33px;
+  }
+}
+@container (max-height:257px) and (min-width:921px) {
+  .monitor .values .bar {
+    display: none;
+  }
+  .monitor .values .legend {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .monitor .values .legend b {
+    font-size: 12px;
+  }
+}

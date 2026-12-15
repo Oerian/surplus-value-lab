@@ -1,0 +1,743 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --paper: #f4f1ea;
+  --ink: #1a1a1a;
+  --gray: #5c5852;
+  --line: #d5cfc2;
+  --red: #c8232c;
+  --blue: #2b4c59;
+  --yellow: #c48b28;
+  --serif: "Noto Serif SC Variable", serif;
+  --mono: "JetBrains Mono Variable", monospace;
+  font:
+    16px "JetBrains Mono Variable",
+    "Noto Sans SC Variable",
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 10;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+main {
+  width: min(92%, 1240px);
+  margin: auto;
+}
+header {
+  height: 100px;
+  border-bottom: 3px solid;
+}
+.logo {
+  background: var(--red);
+  color: var(--paper);
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-right: 15px;
+}
+h1,
+h2,
+.round,
+blockquote,
+.stamp {
+  font: 900 34px/1.2 var(--serif);
+  letter-spacing: 0.045em;
+}
+aside {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.32em;
+  margin-top: 3px;
+}
+button,
+h2,
+h3,
+footer,
+.hero p,
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav button {
+  font-size: 14px;
+  font-weight: 550;
+  padding: 0 20px;
+  height: 40px;
+  border: 1px solid;
+}
+nav {
+  gap: 12px;
+}
+nav button:last-child span {
+  margin-left: -9px;
+}
+nav svg,
+.hero p svg {
+  width: 17px;
+}
+button:hover,
+button:focus-visible {
+  color: var(--red);
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 0 20px;
+  border-bottom: 2px solid;
+}
+.works {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 67%;
+  max-height: 100%;
+}
+.tag {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.tag i,
+.legend i {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+.tag i {
+  background: currentColor;
+}
+.tag span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.round {
+  font-size: 36px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 3px 0 8px;
+}
+.round b {
+  font: 800 64px/1.14 var(--mono);
+  color: var(--red);
+  letter-spacing: -0.06em;
+}
+.round small {
+  font: 500 21px var(--mono);
+  color: var(--gray);
+}
+.hero p {
+  font-size: 14px;
+  font-weight: 550;
+}
+.hero p i {
+  height: 8px;
+  width: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+article {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  border-bottom: 2px solid;
+}
+article section {
+  min-width: 0;
+  padding: 22px 0 25px;
+}
+.controls {
+  padding-right: 7%;
+  border-right: 1px solid;
+}
+.monitor {
+  padding-left: 4.7%;
+}
+h2 {
+  font-size: 23px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid;
+  gap: 11px;
+}
+h2 svg,
+.red {
+  color: var(--red);
+}
+h2 small {
+  margin-left: auto;
+  font: 500 12px var(--mono);
+  color: var(--gray);
+  letter-spacing: 0.13em;
+}
+.slider {
+  display: block;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  --accent: var(--blue);
+}
+.wage {
+  --accent: var(--yellow);
+}
+.hours {
+  --accent: var(--red);
+}
+.slider strong {
+  font: 700 25px var(--mono);
+}
+em {
+  font: 500 14px "Noto Sans SC Variable";
+  margin-left: 6px;
+}
+input[type="range"] {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+input::-webkit-slider-runnable-track {
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--pos),
+    var(--line) var(--pos)
+  );
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 21px;
+  border: 2px solid var(--paper);
+  background: var(--accent);
+  outline: 1px solid var(--accent);
+  margin-top: -8px;
+}
+input::-moz-range-track {
+  background: var(--line);
+  height: 5px;
+}
+input::-moz-range-progress {
+  background: var(--accent);
+  height: 5px;
+}
+input::-moz-range-thumb {
+  border-radius: 0;
+  background: var(--accent);
+  width: 16px;
+  height: 21px;
+  border: 1px solid var(--paper);
+}
+.ends,
+.toggle small,
+.legend,
+.market p,
+footer,
+.trend span {
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 400;
+}
+.toggle {
+  width: 100%;
+  height: 70px;
+  font-weight: 600;
+}
+.toggle i {
+  width: 38px;
+  padding: 3px;
+  border: 1px solid;
+  margin-left: auto;
+}
+.toggle i:before {
+  display: block;
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: var(--ink);
+  transition: transform 0.15s;
+}
+.toggle[aria-checked="true"] i:before {
+  transform: translateX(16px);
+  background: var(--red);
+}
+.primary,
+.banner {
+  background: var(--red);
+  color: var(--paper);
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  width: 100%;
+  height: 56px;
+  gap: 16px;
+  letter-spacing: 0.08em;
+}
+.primary:hover,
+.primary:focus-visible {
+  background: #a21b21;
+  color: white;
+}
+.metrics {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 550;
+}
+.metrics div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 15%;
+}
+.metrics b,
+h3 span {
+  font: 500 14px var(--mono);
+  color: var(--gray);
+}
+.metrics strong {
+  display: block;
+  font: 700 clamp(28px, 2.7vw, 38px)/1.22 var(--mono);
+  margin-top: 6px;
+  letter-spacing: -0.05em;
+}
+.values,
+.trend,
+.market {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+h3 {
+  font-weight: 700;
+  font-size: 16px;
+}
+h3 b {
+  font-size: 17px;
+}
+.bar {
+  margin: 14px 0 10px;
+  height: 35px;
+  gap: 2px;
+  text-align: center;
+  color: white;
+  line-height: 35px;
+  font-weight: bold;
+}
+.c {
+  background: var(--blue);
+}
+.v {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.m {
+  background: var(--red);
+}
+.legend i {
+  margin-right: 6px;
+}
+.legend b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.trend button {
+  width: 100%;
+}
+.trend span:before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  border-top: 2px solid var(--red);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.trend span + span:before {
+  border-top: 2px dashed var(--blue);
+}
+.plot {
+  height: 150px;
+  position: relative;
+  margin: 15px 0 0 8px;
+  font-size: 12px;
+}
+.plot > div,
+.plot i,
+.plot small,
+.plot b {
+  position: absolute;
+}
+.plot > div {
+  top: 0;
+  height: 100%;
+}
+.plot small {
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--gray);
+}
+.plot > small {
+  transform: translateY(-50%);
+}
+.plot i {
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+}
+.plot .gap {
+  border-color: var(--blue);
+}
+.plot b {
+  top: 5px;
+  left: 12%;
+  background: var(--ink);
+  color: white;
+  padding: 5px;
+  pointer-events: none;
+}
+.market {
+  border: 0;
+  padding-bottom: 0;
+}
+meter {
+  width: 100%;
+  height: 6px;
+  display: block;
+  margin: 12px 0 8px;
+  background: var(--line);
+  border: none;
+}
+meter::-webkit-meter-bar {
+  background: var(--line);
+  border: 0;
+  border-radius: 0;
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--blue);
+}
+.danger meter::-webkit-meter-optimum-value {
+  background: var(--red);
+}
+footer {
+  padding: 20px 0;
+}
+.stickybar {
+  display: none;
+}
+dialog,
+.result section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 32px;
+  border: 1px solid;
+  width: min(92%, 590px);
+  margin: auto;
+}
+dialog::backdrop {
+  background: #19181580;
+}
+.close {
+  position: absolute;
+  top: 30px;
+  right: 26px;
+}
+dialog h3 {
+  margin-top: 18px;
+}
+dialog p,
+.result p,
+blockquote {
+  line-height: 1.9;
+  margin: 16px 0;
+  font-size: 15px;
+}
+.result {
+  max-width: 780px;
+  padding: 28px 0;
+  position: relative;
+}
+.result section {
+  width: 100%;
+}
+.banner {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+}
+.stamp {
+  position: absolute;
+  top: 100px;
+  right: 32px;
+  border: 5px double;
+  padding: 6px 15px;
+  color: var(--red);
+}
+blockquote {
+  font-size: 20px;
+}
+blockquote a {
+  display: block;
+  font: 14px sans-serif;
+  text-align: right;
+}
+.result h3 {
+  padding: 15px 0;
+  border-block: 1px solid;
+}
+.actions {
+  margin-top: 20px;
+}
+.actions button + button {
+  border: 1px solid;
+  min-width: 32%;
+  justify-content: center;
+}
+.poster {
+  text-align: center;
+  margin-top: 20px;
+}
+.poster a {
+  color: var(--red);
+  text-decoration: underline;
+}
+.poster img {
+  width: 100%;
+  border: 1px solid;
+  margin-top: 12px;
+}
+@media (max-width: 1023px) {
+  main {
+    max-width: 760px;
+  }
+  article {
+    display: block;
+  }
+  .controls {
+    padding-right: 0;
+    border: 0;
+    border-bottom: 2px solid;
+  }
+  .monitor {
+    padding-left: 0;
+  }
+  .stickybar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+  .stickybar meter {
+    height: 4px;
+    margin: 3px 0;
+  }
+  .works {
+    width: 60%;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 74px;
+  }
+  .logo {
+    width: 34px;
+    height: 36px;
+    margin-right: 7px;
+  }
+  .logo svg {
+    width: 25px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  aside {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+  }
+  nav {
+    gap: 8px;
+  }
+  nav button {
+    border: 0;
+    padding: 0;
+    font-size: 12px;
+    gap: 3px;
+  }
+  nav span,
+  nav svg {
+    display: none;
+  }
+  .stickybar {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .hero {
+    padding: 15px 0 12px;
+  }
+  .works {
+    width: 65%;
+    right: -13%;
+    bottom: 0;
+  }
+  .tag span {
+    display: none;
+  }
+  .tag {
+    font-size: 12px;
+  }
+  .round {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .round b {
+    font-size: 40px;
+  }
+  .round small {
+    font-size: 13px;
+  }
+  .hero p {
+    font-size: 11px;
+    display: inline-flex;
+    background: var(--paper);
+    gap: 3px;
+    padding-right: 4px;
+  }
+  h2 {
+    font-size: 19px;
+    padding-bottom: 12px;
+  }
+  h2 svg {
+    width: 20px;
+  }
+  article section {
+    padding: 16px 0;
+  }
+  .slider {
+    padding: 11px 0;
+    font-size: 15px;
+  }
+  .slider strong {
+    font-size: 21px;
+  }
+  .toggle {
+    height: 58px;
+    font-size: 14px;
+  }
+  .toggle small,
+  .ends,
+  .trend span,
+  .legend,
+  h3 span {
+    font-size: 11px;
+  }
+  .metrics {
+    font-size: 12px;
+  }
+  .metrics div + div {
+    padding-left: 7%;
+  }
+  .metrics strong {
+    font-size: clamp(18px, 5.7vw, 28px);
+  }
+  .metrics b {
+    display: none;
+  }
+  h3,
+  h3 b {
+    font-size: 14px;
+  }
+  .legend b {
+    display: block;
+    padding-left: 16px;
+  }
+  .plot {
+    margin-left: 18px;
+  }
+  .plot small {
+    font-size: 10px;
+  }
+  .plot i {
+    width: 7px;
+    height: 7px;
+  }
+  dialog,
+  .result section {
+    padding: 18px;
+  }
+  .close {
+    top: 16px;
+    right: 16px;
+  }
+  .banner {
+    font-size: 12px;
+  }
+  .stamp {
+    font-size: 18px;
+    right: 12px;
+    top: 91px;
+    padding: 3px;
+  }
+  .result h1 {
+    font-size: 23px;
+  }
+  .actions button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .result h3 {
+    font-size: 13px;
+  }
+  blockquote {
+    font-size: 17px;
+  }
+}
+@media (max-width: 375px) {
+  header .logo {
+    display: none;
+  }
+  .stamp {
+    font-size: 15px;
+  }
+  .result h1 {
+    font-size: 19px;
+  }
+  .plot small {
+    font-size: 9px;
+  }
+}
+
+.market p.red {
+  color: var(--red);
+}
+.danger meter::-moz-meter-bar {
+  background: var(--red);
+}
+.stickybar .danger {
+  color: #ff9898;
+}
+@media (max-width: 450px) {
+  .result h3 {
+    font-size: 12px;
+    line-height: 1.8;
+    text-wrap: balance;
+  }
+}

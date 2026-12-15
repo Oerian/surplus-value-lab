@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+lab/server/stats.json
+lab/server/stats.json.tmp

@@ -1,0 +1,770 @@
+.edition header {
+  height: 86px;
+}
+.edition nav button {
+  border: 0;
+  padding: 0 10px;
+}
+.edition h1 {
+  font-size: 31px;
+}
+.edition aside {
+  font-size: 11px;
+}
+.edition .logo {
+  height: 48px;
+  width: 48px;
+}
+.dateline,
+.issue,
+.actions3,
+.issue b,
+.compareline,
+.plateTitle,
+.reading,
+.bulletin,
+.account > summary,
+.factorydetail {
+  display: flex;
+  align-items: center;
+}
+.dateline,
+.compareline,
+.bulletin,
+.factorydetail {
+  justify-content: space-between;
+}
+.dateline {
+  border-bottom: 1px solid var(--ink);
+  height: 62px;
+}
+.dateline button,
+.compareline button,
+.bulletin button,
+.fold,
+.replay {
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.issue,
+.actions3 {
+  gap: 18px;
+}
+.issue b {
+  gap: 7px;
+  font: 800 17px var(--serif);
+}
+.issue strong {
+  font: 750 28px var(--mono);
+  color: var(--red);
+}
+.issue button {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.issue button span {
+  font: 12px "Noto Sans SC Variable";
+  color: var(--gray);
+  border-bottom: 1px solid;
+}
+.progress {
+  display: flex;
+  gap: 3px;
+}
+.progress i {
+  display: block;
+  width: 4px;
+  height: 13px;
+  background: var(--line);
+}
+.progress i.filled {
+  background: var(--red);
+}
+.actions3 button {
+  padding: 0 6px;
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.plates > button {
+  display: block;
+  text-align: left;
+  padding: 17px 20px 14px;
+  color: var(--ink);
+  transition: background 0.25s;
+  min-width: 0;
+}
+.plates > button + button {
+  border-left: 1px solid;
+}
+.plates > button[aria-pressed="true"] {
+  background: #e8e4da;
+}
+.plates > button:is(:hover, [aria-pressed="true"]) .plateTitle {
+  color: var(--red);
+}
+.plateTitle {
+  gap: 10px;
+  font: 900 23px var(--serif);
+  margin-bottom: 14px;
+}
+.plateTitle small {
+  font: 600 14px var(--mono);
+  color: var(--red);
+}
+.plateTitle svg {
+  margin-left: auto;
+  transition: transform 0.22s;
+}
+[aria-pressed="true"] .plateTitle svg,
+[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+.print {
+  display: block;
+  aspect-ratio: 400/180;
+  overflow: hidden;
+  border-bottom: 2px solid;
+}
+.print svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@media (hover: hover) {
+  .plates > button:hover .print svg {
+    scale: 1.035;
+  }
+}
+.reading {
+  margin-top: 13px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.reading b {
+  font: 700 clamp(25px, 2.45vw, 35px)/1.3 var(--mono);
+  letter-spacing: -0.05em;
+}
+.change {
+  font: 500 12px var(--mono);
+  color: var(--gray);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.change.moved {
+  font-weight: 700;
+  color: var(--blue);
+}
+.under {
+  display: block;
+  font-size: 13px;
+  color: var(--gray);
+  margin-top: 4px;
+}
+.inside {
+  padding: 15px;
+  border-top: 1px solid var(--line);
+}
+.factorydetail {
+  gap: 28px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.factorydetail > div {
+  flex: 1;
+}
+.fold {
+  margin: 4px auto -10px;
+  color: var(--gray);
+}
+.compareline {
+  padding: 0 20px;
+  color: var(--gray);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.compareline button {
+  color: var(--blue);
+  font-size: 13px;
+}
+.compareline small {
+  font: 12px var(--mono);
+}
+.bulletin {
+  border-block: 1px solid var(--ink);
+  padding: 6px 18px;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  background: #eae5da;
+}
+.bulletin b {
+  color: var(--red);
+  font: 900 16px var(--serif);
+  margin-right: 10px;
+}
+.bulletin button {
+  flex-shrink: 0;
+  min-height: 38px;
+  border: 1px solid;
+  padding: 4px 12px;
+  background: var(--paper);
+  font-size: 13px;
+}
+.contract {
+  padding: 14px 18px;
+  border-bottom: 1px solid;
+}
+.contract p {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.contract .options {
+  width: 100%;
+}
+.tip {
+  padding: 5px 18px;
+}
+.operation .controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  border: 0;
+  padding: 0;
+  border-bottom: 2px solid;
+}
+.operation .slider {
+  padding: 16px 22px;
+}
+.operation .slider + .slider {
+  border-left: 1px solid var(--line);
+}
+.operation .slider strong {
+  font-size: 22px;
+}
+.operation .slider small {
+  font-size: 11px;
+}
+.operation .toggle,
+.operation .forecast,
+.operation .primary {
+  margin: 12px 20px;
+  width: auto;
+  font-size: 14px;
+}
+.operation .toggle {
+  height: 44px;
+}
+.operation .toggle small {
+  font-size: 12px;
+}
+.operation .primary {
+  font-size: 18px;
+  height: 49px;
+  transition:
+    background 0.15s,
+    transform 0.18s;
+}
+.operation .primary:active,
+.bulletin button:active {
+  transform: translateY(2px);
+}
+.operation .forecast {
+  text-align: center;
+}
+.account summary {
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 650;
+  height: 56px;
+}
+.account {
+  border-bottom: 1px solid var(--line);
+}
+.account summary span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray);
+  margin-left: auto;
+}
+.account[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.account .monitor {
+  padding: 4px 20px 20px;
+}
+.account .monitor h2 {
+  display: none;
+}
+.archive a,
+.replay {
+  color: var(--red);
+  font-size: 14px;
+  text-decoration: underline;
+}
+.archive section {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.result .archive {
+  padding: 18px 0;
+}
+.replay {
+  margin: 10px auto;
+}
+.shiftclock {
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.15, 1.15),
+    stroke-dasharray 0.45s;
+}
+.seconds {
+  animation: spin 60s linear infinite;
+}
+.breathe {
+  animation: breath 4s ease-in-out infinite;
+  transform-origin: 110px 180px;
+}
+.glance,
+.tired {
+  transform-origin: 118px 115px;
+  animation: look 6s ease-in-out infinite;
+}
+.tired {
+  animation: heavy 3s ease-in-out infinite;
+}
+.blink {
+  transform-origin: 158px 76px;
+  animation: blink 4.8s infinite;
+}
+.steam {
+  animation: steam 3s infinite ease-out;
+}
+.wave {
+  animation: waves 5s ease-in-out infinite;
+}
+.ship {
+  animation: sail 16s ease-in-out infinite;
+}
+.smoke {
+  animation: smoke 3s linear infinite;
+}
+.hoist {
+  animation: hoist 6s infinite ease-in-out;
+}
+.drop {
+  animation: land 0.4s ease-out;
+}
+.plates:not(.paused) .press {
+  animation-timing-function: cubic-bezier(0.45, 0, 0.65, 1);
+}
+@keyframes breath {
+  50% {
+    transform: scaleY(0.985);
+  }
+}
+@keyframes look {
+  30%,
+  42% {
+    transform: rotate(4deg);
+  }
+  70%,
+  87% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes heavy {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes blink {
+  0%,
+  41%,
+  45%,
+  100% {
+    transform: scaleY(1);
+  }
+  43% {
+    transform: scaleY(0.05);
+  }
+}
+@keyframes steam {
+  0% {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(4px, -14px);
+    opacity: 0;
+  }
+}
+@keyframes waves {
+  50% {
+    transform: translateX(14px);
+  }
+}
+@keyframes sail {
+  0%,
+  100% {
+    transform: translate(-8px, 1px);
+  }
+  25% {
+    transform: translate(3px, -2px);
+  }
+  50% {
+    transform: translate(17px, 2px);
+  }
+  75% {
+    transform: translate(3px, -1px);
+  }
+}
+@keyframes smoke {
+  to {
+    stroke-dashoffset: 42;
+  }
+}
+@keyframes hoist {
+  0%,
+  100% {
+    transform: translateY(40px);
+  }
+  25% {
+    transform: translateY(6px);
+  }
+  55% {
+    transform: translate(61px, 6px);
+  }
+  70% {
+    transform: translate(61px, 18px);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0.2;
+    transform: translateY(-20px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+@media (max-width: 1130px) {
+  .operation .slider {
+    padding: 14px;
+  }
+  .operation .toggle small {
+    display: none;
+  }
+  .reading {
+    gap: 5px;
+  }
+  .plates > button {
+    padding: 14px;
+  }
+  .operation .forecast {
+    margin: 0;
+    font-size: 13px;
+  }
+  .operation .slider > span:first-child {
+    font-size: 14px;
+  }
+}
+@media (max-width: 920px) {
+  .progress,
+  .operation .slider svg,
+  .operation .slider small {
+    display: none;
+  }
+  .operation .slider strong {
+    font-size: 18px;
+  }
+  .plates > button {
+    padding: 12px;
+  }
+  .reading {
+    flex-wrap: wrap;
+  }
+  .reading > span:first-child {
+    width: 100%;
+  }
+  .actions3 {
+    gap: 6px;
+  }
+  .issue {
+    gap: 12px;
+  }
+  .operation .forecast {
+    font-size: 12px;
+  }
+  .operation .toggle,
+  .operation .primary {
+    margin: 10px;
+  }
+  .operation .slider > span:first-child {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .edition header {
+    height: 66px;
+  }
+  .edition .logo {
+    height: 32px;
+    width: 32px;
+  }
+  .edition h1 {
+    font-size: 21px;
+  }
+  .edition aside {
+    font-size: 8px;
+  }
+  .edition nav button {
+    padding: 0;
+    font-size: 12px;
+  }
+  .edition nav {
+    gap: 10px;
+  }
+  .dateline {
+    height: 46px;
+  }
+  .issue b,
+  .actions3 span,
+  .issue button span {
+    display: none;
+  }
+  .dateline button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .actions3 button {
+    min-width: 36px;
+    justify-content: center;
+  }
+  .plateTitle {
+    gap: 4px;
+    font-size: 16px;
+    margin-bottom: 9px;
+  }
+  .plateTitle svg {
+    width: 14px;
+  }
+  .plateTitle small {
+    display: none;
+  }
+  .plates > button {
+    padding: 11px 6px;
+  }
+  .reading {
+    margin: 8px 0 2px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .reading b {
+    font-size: clamp(17px, 5.1vw, 26px);
+  }
+  .change {
+    width: 100%;
+    font-size: 11px;
+  }
+  .under {
+    font-size: 11px;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  .compareline {
+    font-size: 10px;
+    gap: 5px;
+    padding: 0;
+  }
+  .compareline button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .compareline small {
+    display: none;
+  }
+  .factorydetail {
+    display: block;
+  }
+  .factorydetail > div + div {
+    margin-top: 12px;
+  }
+  .bulletin {
+    display: block;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .bulletin b {
+    font-size: 14px;
+  }
+  .bulletin button {
+    margin-top: 5px;
+    width: 100%;
+    justify-content: center;
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .contract {
+    padding: 10px 0;
+  }
+  .operation .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .operation .slider {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 5px;
+  }
+  .operation .slider + .slider {
+    border-left: 0;
+  }
+  .operation .slider .ends {
+    display: none;
+  }
+  .operation .slider > span:first-child {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .operation .slider strong {
+    font-size: 17px;
+  }
+  .slider em {
+    font-size: 11px;
+    margin-left: 2px;
+  }
+  .operation .toggle {
+    margin: 0;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .operation .toggle i {
+    margin-left: 4px;
+  }
+  .operation .forecast {
+    font-size: 11px;
+    text-align: right;
+  }
+  .operation .primary {
+    grid-column: 1/-1;
+    margin: 0 0 12px;
+  }
+  .account summary {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .account summary span {
+    font-size: 11px;
+  }
+  .account .monitor {
+    padding: 0 0 14px;
+  }
+  .tip {
+    padding: 5px 0;
+    font-size: 12px;
+  }
+  .tip button {
+    font-size: 12px;
+  }
+  .inside {
+    padding: 4px 0;
+  }
+}
+@media (max-width: 370px) {
+  .issue svg,
+  .compareline svg,
+  .actions3 button:first-child svg {
+    display: none;
+  }
+  .compareline span {
+    max-width: 110px;
+  }
+  .dateline button {
+    padding: 0 2px;
+  }
+  .operation .slider > span:first-child {
+    font-size: 11px;
+  }
+  .operation .forecast {
+    font-size: 10px;
+  }
+  .actions3 {
+    gap: 0;
+  }
+  .account summary span {
+    font-size: 10px;
+  }
+}
+/* 动画开关由界面右上角暂停按钮统一控制，避免 Windows 省电/减少动画设置锁死演示 */
+
+.under span + span:before {
+  content: " · ";
+}
+.reading {
+  animation: readIn 0.38s ease-out both;
+}
+@keyframes readIn {
+  from {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.twin {
+  padding: 10px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #2b4c5911;
+  border-top: 1px solid var(--line);
+}
+.swap {
+  text-decoration: underline;
+}
+.plates.paused .reading {
+  animation: none;
+}
+@media (max-width: 700px) {
+  .under span {
+    display: block;
+    white-space: nowrap;
+  }
+  .under span + span:before {
+    content: "";
+  }
+  .operation .forecast span {
+    display: none;
+  }
+  .actions3 button {
+    padding: 0 5px;
+  }
+  .issue button span {
+    display: inline;
+    font-size: 10px;
+  }
+  .twin {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .issue button span {
+    display: none;
+  }
+}
+

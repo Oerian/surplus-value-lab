@@ -1,0 +1,1050 @@
+.edition .plates.sync > .pulse {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  padding: 0;
+  background: #ece9df73;
+  cursor: zoom-in;
+  align-items: stretch;
+}
+.pulse > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 11px 20px;
+  min-width: 0;
+  font-size: 13px;
+}
+.pulse > span + span {
+  border-left: 1px solid var(--line);
+}
+.pulse .line,
+.pulse .amounts,
+.pulse .keys,
+.pulse .segments {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+}
+.pulse .line b {
+  font-weight: 550;
+}
+.pulse .line strong {
+  font: 700 15px var(--mono);
+}
+.pulse .line i,
+.pulse .amounts em {
+  font: 500 12px var(--mono);
+  color: var(--gray);
+  margin: 0;
+}
+.pulse .amounts {
+  font-size: 12px;
+  gap: 4px;
+}
+.pulse .amounts b {
+  font-size: 13px;
+}
+.pulse .amounts i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+}
+.pulse .amounts span:last-child b {
+  color: var(--red);
+}
+.pulse .segments {
+  height: 14px;
+  gap: 2px;
+}
+.pulse .segments i {
+  height: 100%;
+  transition: width 0.12s;
+}
+.pulse .spark svg {
+  height: 50px;
+  width: 100%;
+  overflow: visible;
+}
+.pulse .keys {
+  font-size: 12px;
+  gap: 10px;
+}
+.pulse .keys span:before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  margin-right: 5px;
+  border-top: 2px solid var(--red);
+  vertical-align: middle;
+}
+.pulse .keys span + span:before {
+  border-top: 2px dashed var(--blue);
+}
+.edition .compareline .staffing {
+  gap: 0;
+  font-size: 13px;
+}
+.staffing span {
+  padding: 4px 13px;
+  line-height: 1.45;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.staffing button + button span {
+  border-left: 0;
+}
+.staffing .on,
+.dock .camera[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dock .camera[aria-pressed="true"] span {
+  color: var(--paper);
+}
+.edition .compareline {
+  justify-content: space-between;
+}
+.machineCount {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  letter-spacing: 0;
+}
+.sync .print {
+  animation: reveal 0.4s ease-out;
+}
+.arrive {
+  animation: appear 0.38s cubic-bezier(0.22, 0.8, 0.31, 1);
+}
+.rotor {
+  animation: spin var(--beat) linear infinite;
+}
+.die {
+  animation: punch var(--beat) ease-in-out infinite;
+}
+.coin {
+  animation: payday 0.42s ease-out both;
+}
+.cupLine {
+  animation: transfer var(--beat) ease-in-out infinite;
+}
+.shopper {
+  animation: browse calc(var(--shop-beat, 2.8s) * 1.8) ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.bazaar .arm {
+  animation: none;
+}
+.bazaar .nod {
+  transform-origin: 0 -86px;
+  animation: inspect calc(var(--shop-beat, 2.8s) * 2.1) ease-in-out infinite;
+}
+.saleCoin {
+  animation: coinDrop calc(var(--shop-beat, 2.6s) * 1.15) ease-in-out infinite;
+}
+.cupPass {
+  animation: passCup calc(var(--shop-beat, 2.6s) * 1.15) ease-in-out infinite;
+}
+.portSlide {
+  animation: slideCrate var(--port-beat, 6s) linear infinite;
+}
+.portLamp.alert,
+.alertPulse {
+  animation: warnBlink 1.1s ease-in-out infinite;
+}
+.portScene .wave {
+  animation-duration: var(--wave-beat, 4s);
+}
+.portScene .ship {
+  animation-duration: var(--ship-beat, 14s);
+}
+@keyframes coinDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(12px) scale(0.95);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+}
+@keyframes passCup {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-28px) translateY(-4px);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(-42px) translateY(2px);
+    opacity: 0;
+  }
+  85% {
+    transform: translateX(8px);
+    opacity: 0;
+  }
+}
+@keyframes slideCrate {
+  0% {
+    transform: translateX(22px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(-146px);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: translateX(-158px);
+    opacity: 0;
+  }
+}
+@keyframes warnBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+/* 全景冲床与传送带严格步进同步：0~40% 传送带送料、冲头高举；52~76% 传送带静止、冲头下压合模 */
+@keyframes punch {
+  0%,
+  46%,
+  84%,
+  100% {
+    transform: translateY(0);
+  }
+  60%,
+  68% {
+    transform: translateY(20px);
+  }
+}
+@keyframes payday {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes transfer {
+  0% {
+    transform: translateX(0);
+  }
+  40%,
+  100% {
+    transform: translateX(44px);
+  }
+}
+/* 全景前排装箱工人手臂幅度柔和，贴合面前工作台操作 */
+.hall .frontStaff .arm {
+  animation: packArm var(--beat) ease-in-out infinite;
+}
+@keyframes packArm {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes browse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes inspect {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(3.2deg);
+  }
+  75% {
+    transform: rotate(-1.5deg);
+  }
+}
+.album {
+  padding-block: 10px;
+}
+.album .achievementGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+.album .achievementGrid > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.album .achievementGrid > div > b {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  font: 900 22px var(--serif);
+  border: 3px double;
+  transform: rotate(-10deg);
+  flex-shrink: 0;
+}
+.album .achievementGrid > div > div {
+  min-width: 0;
+}
+.album .achievementGrid strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+}
+.album .achTag {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  color: var(--gray);
+}
+.album .earned .achTag {
+  border-color: var(--red);
+  color: var(--red);
+}
+.album .earned > b {
+  color: var(--red);
+}
+.album .locked {
+  color: var(--gray);
+}
+.album .achievementGrid > div p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.dock .achNew {
+  border-color: var(--red);
+  color: var(--red);
+}
+.resultAchievements {
+  margin: 16px 0 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #ece9df73;
+}
+.resultAchHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.resultAchHead button {
+  font-size: 12px;
+  color: var(--red);
+  text-decoration: underline;
+  padding: 0;
+  min-height: 0;
+}
+.resultAchList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.resultAchList span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.resultAchList i {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-style: normal;
+  font: 900 12px var(--serif);
+  color: var(--red);
+  border: 1.5px solid var(--red);
+}
+@media (max-width: 640px) {
+  .album .achievementGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.edition .sync > button:not(.pulse) {
+  padding-block: 10px;
+}
+.edition .sync .plateTitle {
+  margin-bottom: 7px;
+}
+.edition .sync .under {
+  margin-top: 1px;
+}
+.edition .sync .print {
+  max-height: 20dvh;
+}
+.edition .sync .reading {
+  margin-top: 5px;
+}
+.edition .operation .slider {
+  padding-block: 8px;
+}
+@media (max-width: 1220px) {
+  .pulse .amounts em {
+    display: none;
+  }
+  .pulse > span {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 960px) {
+  .pulse .line strong,
+  .pulse > span {
+    font-size: 12px;
+  }
+  .pulse > span {
+    padding-inline: 8px;
+  }
+  .pulse .line i {
+    display: none;
+  }
+  .pulse .amounts,
+  .pulse .amounts b {
+    font-size: 11px;
+  }
+  .pulse .keys {
+    font-size: 10px;
+  }
+  .pulse .keys span:before {
+    width: 12px;
+  }
+  .pulse .amounts i {
+    width: 6px;
+    height: 6px;
+    margin-right: 1px;
+  }
+  .edition .compareline .basis {
+    display: inline;
+    font-size: 11px;
+  }
+}
+@media (min-width: 701px) and (max-height: 800px) {
+  .edition .sync .print {
+    max-height: 18.6dvh;
+  }
+  .edition .sync > button:not(.pulse) {
+    padding-block: 7px;
+  }
+  .edition .sync .plateTitle {
+    margin-bottom: 4px;
+  }
+  .edition .operation .slider {
+    padding-block: 4px;
+  }
+  .pulse > span {
+    padding-block: 7px;
+    gap: 2px;
+  }
+  .pulse .spark svg {
+    height: 42px;
+  }
+  .edition .sync .reading b {
+    font-size: 25px;
+  }
+}
+@media (min-width: 701px) and (max-height: 735px) {
+  .edition .sync .print {
+    max-height: 18dvh;
+  }
+  .edition .sync .under {
+    font-size: 11px;
+  }
+  .edition .ends {
+    display: none;
+  }
+  .edition .sync > button:not(.pulse) {
+    padding-block: 4px;
+  }
+  .edition .operation .slider {
+    padding-block: 2px;
+  }
+}
+@media (min-width: 701px) and (max-height: 650px) {
+  .edition .sync .print {
+    max-height: 15.5dvh;
+  }
+  .pulse > span {
+    padding-block: 4px;
+    font-size: 12px;
+  }
+  .pulse .spark svg {
+    height: 34px;
+  }
+  .edition .sync .under {
+    display: none;
+  }
+  .edition .sync .reading b {
+    font-size: 21px;
+  }
+  .edition .sync .plateTitle {
+    font-size: 16px;
+  }
+}
+@media (max-width: 700px), (max-height: 555px) and (orientation: landscape) {
+  .edition .sync .print {
+    max-height: 10dvh;
+  }
+  .edition .sync > button:not(.pulse) {
+    padding-block: 7px;
+  }
+  .edition .compareline .basis {
+    display: none;
+  }
+  .edition .compareline .studyShortcut span {
+    display: inline;
+  }
+  .edition .compareline .studyShortcut {
+    font-size: 10px !important;
+    gap: 2px;
+  }
+  .edition .compareline .studyShortcut svg {
+    display: none;
+  }
+  .edition .compareline .staffing {
+    font-size: 11px;
+  }
+  .staffing span {
+    padding: 4px 6px;
+  }
+  .edition .hasPeer .studyShortcut {
+    display: none;
+  }
+  .edition .sync .plateTitle {
+    margin-bottom: 5px;
+  }
+  .edition .operation .slider {
+    padding-block: 2px;
+  }
+  .edition .sync .reading > span:first-child {
+    width: 100%;
+  }
+  .pulse > span {
+    gap: 3px;
+    padding: 6px 5px;
+    font-size: 11px;
+  }
+  .pulse .line strong,
+  .pulse .amounts b {
+    font-size: 11px;
+  }
+  .pulse .line i,
+  .pulse .amounts i,
+  .pulse .amounts em,
+  .pulse .spark .line b {
+    display: none;
+  }
+  .pulse .composition .line b,
+  .pulse .rates .line b {
+    font-size: 0;
+  }
+  .pulse .line i {
+    display: inline;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .pulse .rates .line:last-child b:before {
+    content: "需/供";
+    font-size: 10px;
+  }
+  .pulse .amounts {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    font-size: 10px;
+  }
+  .pulse .amounts span {
+    display: grid;
+    text-align: center;
+  }
+  .pulse .amounts b {
+    font-size: 10px;
+  }
+  .pulse .segments {
+    height: 5px;
+    gap: 1px;
+  }
+  .pulse .spark svg {
+    height: 44px;
+  }
+  .pulse .keys {
+    width: 100%;
+    gap: 1px;
+    font-size: 10px;
+  }
+  .pulse .keys span:before {
+    width: 10px;
+    margin-right: 2px;
+  }
+  .machineCount {
+    font-size: 10px;
+    margin-left: 2px;
+  }
+  .edition .sync .plateTitle {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 700px) and (max-height: 775px) {
+  .edition .operation .slider {
+    padding-block: 0;
+  }
+  .edition .sync > button:not(.pulse) {
+    padding-block: 4px;
+  }
+  .edition .sync .print {
+    max-height: 9dvh;
+  }
+  .edition .sync .reading {
+    margin-top: 2px;
+  }
+  .edition .sync .reading b {
+    font-size: 17px;
+  }
+  .edition .sync .plateTitle {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+}
+@media (max-width: 700px) and (max-height: 665px) {
+  .edition .sync .change {
+    display: none;
+  }
+  .edition .sync .reading {
+    gap: 0;
+    margin-block: 1px;
+  }
+  .edition .sync .reading b {
+    font-size: 16px;
+  }
+  .edition .sync .print {
+    max-height: 7.4dvh;
+  }
+  .pulse > span {
+    padding-block: 3px;
+    gap: 1px;
+  }
+  .pulse .spark svg {
+    height: 37px;
+  }
+  .edition .operation .primary {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 370px) {
+  .edition .compareline .studyShortcut span,
+  .edition .compareline .studyShortcut small {
+    display: none;
+  }
+  .edition .compareline .studyShortcut {
+    font-size: 11px !important;
+  }
+  .edition .sync .plateTitle svg {
+    display: none;
+  }
+  .pulse > span {
+    padding-inline: 3px;
+  }
+  .pulse .amounts b,
+  .pulse .rates .line:last-child strong {
+    font-size: 9px;
+  }
+  .pulse .keys {
+    font-size: 9px;
+  }
+  .edition .compareline .staffing span {
+    font-size: 10px;
+  }
+}
+@media (max-width: 700px) and (max-height: 610px) {
+  .edition .sync .plateTitle {
+    font-size: 13px;
+  }
+  .edition .sync > button:not(.pulse) {
+    padding-block: 2px;
+  }
+  .edition .sync .reading {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .edition .sync .reading b {
+    font-size: 13px;
+  }
+  .edition .sync .reading > span:first-child {
+    font-size: 9px;
+    width: auto;
+  }
+  .edition .sync .reading {
+    justify-content: space-between;
+  }
+  .edition .sync .print {
+    max-height: 6.8dvh;
+  }
+  .edition .sync .reading b.red {
+    font-size: 13px;
+  }
+}
+@media (min-width: 560px) and (max-height: 555px) and (orientation: landscape) {
+  .edition .plates.sync {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .edition .sync .print {
+    max-height: 16dvh;
+  }
+  .edition .sync .under,
+  .edition .sync .change,
+  .edition .compareline .basis {
+    display: none;
+  }
+  .edition .sync .reading {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+  }
+  .edition .sync .reading > span:first-child {
+    width: auto;
+    font-size: 10px;
+  }
+  .edition .sync .reading b {
+    font-size: 15px;
+  }
+  .edition .sync .plateTitle {
+    font-size: 14px;
+    margin: 0;
+  }
+  .edition .sync > button:not(.pulse) {
+    padding-block: 2px;
+    gap: 2px;
+  }
+  .edition .sync > .pulse {
+    display: grid;
+  }
+  .edition .sync .spark svg {
+    height: 30px;
+  }
+  .edition .sync > .pulse > span {
+    padding-block: 2px;
+    gap: 1px;
+  }
+  .edition .compareline .staffing span {
+    padding: 2px 6px;
+  }
+  .edition .dock .camera span {
+    display: none;
+  }
+  .edition .operation .slider {
+    padding-block: 0;
+  }
+  .edition .sync .amounts span {
+    display: block;
+  }
+  .edition .sync .amounts b {
+    font-size: 10px;
+  }
+}
+@media (min-width: 560px) and (max-height: 355px) and (orientation: landscape) {
+  .edition .sync .print {
+    max-height: 11dvh;
+  }
+  .edition .sync .plateTitle {
+    font-size: 12px;
+  }
+  .edition .sync .reading b {
+    font-size: 11px;
+  }
+  .edition .sync > .pulse .line strong,
+  .edition .sync > .pulse .line i {
+    font-size: 10px;
+  }
+  .edition .sync .amounts b {
+    font-size: 9px;
+  }
+}
+/* 动画启停由界面暂停按钮控制，确保桌面端与移动端均正常展示动态演示 */
+
+.edition .compareline .staffing {
+  display: flex;
+  align-items: center;
+}
+.edition .compareline .staffing button {
+  font-size: inherit;
+}
+.contract .options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.album > p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  .edition .sync .amounts span {
+    display: grid;
+    text-align: center;
+  }
+}
+@media (max-width: 360px) {
+  .pulse .amounts {
+    margin-inline: -3px;
+  }
+  .pulse .amounts b {
+    font-size: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .contract .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 停工与封航状态下的真实停机/静默动画 */
+svg.stopped .rotor,
+svg.stopped .die,
+svg.stopped .cupLine,
+svg.stopped .roller,
+svg.stopped .dust,
+svg.stopped .arm,
+svg.stopped .nod,
+svg.portBlocked .ship,
+svg.portBlocked .carriage,
+svg.portBlocked .hook {
+  animation-play-state: paused !important;
+}
+
+/* 成就解锁即时 Toast 通知 */
+.achToastStack {
+  position: fixed;
+  right: 18px;
+  bottom: 72px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(320px, calc(100vw - 32px));
+}
+.achToast {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  animation: toastIn 0.32s cubic-bezier(0.22, 0.8, 0.31, 1);
+}
+.achToast b {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  font: 900 18px var(--serif);
+  color: var(--red);
+  border: 2.5px double var(--red);
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+.achToast span {
+  display: block;
+  font-size: 11px;
+  color: var(--red);
+  font-weight: 700;
+}
+.achToast strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* 历史已解锁但本局未触发的成就样式 */
+.album .savedOnly {
+  opacity: 0.82;
+}
+.album .savedOnly > b {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.album .savedOnly .achTag {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* 结局图鉴网格 */
+.album .endingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.album .endingGrid > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.album .endingGrid > div > b {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  font: 900 13px var(--serif);
+  border: 2px solid;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+.album .endingGrid .earned > b {
+  color: var(--red);
+  border-color: var(--red);
+}
+.album .endingGrid .locked {
+  color: var(--gray);
+}
+.album .endingGrid strong {
+  display: block;
+  font-size: 13px;
+}
+.album .endingGrid p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.archiveFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  color: var(--gray);
+  font-size: 12px;
+}
+
+/* 结算页全班结局分布条形图 */
+.endingStats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #ece9df73;
+}
+.endingStatRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.3fr) minmax(80px, 2fr) 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.endingStatRow.mine {
+  font-weight: 700;
+  color: var(--red);
+}
+.endingBar {
+  height: 8px;
+  background: #d8d2c6;
+  overflow: hidden;
+}
+.endingBar i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+.endingStatRow.mine .endingBar i {
+  background: var(--red);
+}
+.endingStatRow b {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .album .endingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .album .endingGrid {
+    grid-template-columns: 1fr;
+  }
+  .achToastStack {
+    right: 12px;
+    bottom: 66px;
+  }
+}

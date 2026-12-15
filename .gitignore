@@ -5,3 +5,6 @@ dist/
 Thumbs.db
 lab/server/stats.json
 lab/server/stats.json.tmp
+demo/*.mp4
+
+demo/

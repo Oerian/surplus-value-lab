@@ -7,10 +7,8 @@
 - **课程统一入口**：http://47.115.113.1:8080/
 - **剩余价值实验室（在线游玩）**：http://47.115.113.1:8080/lab/
 - **课程短片与课堂演示页**：http://47.115.113.1:8080/video/
-- **作品演示与教学介绍视频（Remotion 1080p）**：[demo/surplus-value-lab-showcase.mp4](demo/surplus-value-lab-showcase.mp4)（配套字幕 [showcase-subtitles.zh.srt](demo/showcase-subtitles.zh.srt) 与配音逐字稿 [voiceover-script.md](demo/voiceover-script.md)）
-- **实机操作录屏**：[demo/live-walkthrough.mp4](demo/live-walkthrough.mp4)
 
-> 支持桌面端与手机端浏览器直接打开，结算页自动接入在线班级统计接口（`/api/stats`）。
+> 支持桌面端与手机端浏览器直接打开，结算页自动接入在线班级统计接口（`/api/stats`）。本仓库开源 Web 交互页面源码、服务端统计脚本与部署配置。
 
 ---
 
@@ -61,8 +59,7 @@
 │   └── tests/            # 18 项经济公式、事件、成就与原典单元测试
 ├── portal/               # 统一双端导航首页
 ├── deploy/               # 生产环境 Nginx 配置与轻量 Python 统计服务
-├── docs/screenshots/     # 桌面端与手机端实机运行截图
-└── demo/                 # 系统实机操作演示视频（MP4）
+└── docs/screenshots/     # 桌面端与手机端实机运行截图
 ```
 
 ---

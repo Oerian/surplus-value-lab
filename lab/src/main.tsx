@@ -626,10 +626,41 @@ function App() {
               <p>
                 本实验采用一次周转、按价值计算的简化模型。利润率衡量潜在增殖，商品滞销会阻碍价值实现。再投资以半数潜在利润为预算，自动设置下轮可负担的设备水平，可手动修改。
               </p>
+              <p style={{ fontSize: "12px", opacity: 0.68, marginTop: "14px" }}>
+                服务异常或问题反馈：QQ 204173018 ·{" "}
+                <a
+                  href="mailto:2847439483@qq.com"
+                  style={{ color: "inherit", textDecoration: "underline" }}
+                >
+                  2847439483@qq.com
+                </a>
+              </p>
             </>
           )}
         </Sheet>
       )}
+      <footer
+        style={{
+          marginTop: "18px",
+          padding: "8px 0 4px",
+          borderTop: "1px solid rgba(26,26,26,0.12)",
+          display: "flex",
+          justifyContent: "flex-end",
+          fontSize: "11.5px",
+          color: "var(--muted, #6B655B)",
+          opacity: 0.65,
+        }}
+      >
+        <span>
+          服务异常反馈：QQ 204173018 ·{" "}
+          <a
+            href="mailto:2847439483@qq.com"
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            2847439483@qq.com
+          </a>
+        </span>
+      </footer>
     </main>
   );
 }

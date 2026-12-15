@@ -7,6 +7,7 @@
 - **课程统一入口**：http://47.115.113.1:8080/
 - **剩余价值实验室（在线游玩）**：http://47.115.113.1:8080/lab/
 - **课程短片与课堂演示页**：http://47.115.113.1:8080/video/
+- **作品演示与教学介绍视频（Remotion 1080p）**：[demo/surplus-value-lab-showcase.mp4](demo/surplus-value-lab-showcase.mp4)（配套字幕 [showcase-subtitles.zh.srt](demo/showcase-subtitles.zh.srt) 与配音逐字稿 [voiceover-script.md](demo/voiceover-script.md)）
 - **实机操作录屏**：[demo/live-walkthrough.mp4](demo/live-walkthrough.mp4)
 
 > 支持桌面端与手机端浏览器直接打开，结算页自动接入在线班级统计接口（`/api/stats`）。
